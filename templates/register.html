@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card narrow">
+    <svg class="mascot small" viewBox="0 0 100 120" aria-hidden="true"><path fill="#c2294a" d="M50 4C50 4 12 52 12 78a38 38 0 0 0 76 0C88 52 50 4 50 4Z"/><ellipse cx="32" cy="66" rx="6" ry="13" fill="#fff" opacity=".35" transform="rotate(25 32 66)"/><circle cx="38" cy="78" r="5" fill="#fff"/><circle cx="62" cy="78" r="5" fill="#fff"/><path d="M38 92q12 12 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="90" r="5" fill="#ff8fa3"/><circle cx="72" cy="90" r="5" fill="#ff8fa3"/></svg>
+    <h1>Register Donor</h1>
+    <form method="post">
+      <label>Name <input name="name" maxlength="100" required></label>
+      <label>Blood Group <select name="blood_group" required><option value="">Select</option>{% for g in groups %}<option>{{ g }}</option>{% endfor %}</select></label>
+      <label>Phone <input name="phone" type="tel" pattern="[0-9]{10}" title="10 digit number" required></label>
+      <label>City <input name="city" maxlength="50" required></label>
+      <button>Register</button>
+    </form>
+    <p id="msg" role="status">{{ message }}</p>
+  </div>
+{% endblock %}

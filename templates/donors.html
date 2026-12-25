@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <svg class="mascot small" viewBox="0 0 100 120" aria-hidden="true"><path fill="#c2294a" d="M50 4C50 4 12 52 12 78a38 38 0 0 0 76 0C88 52 50 4 50 4Z"/><ellipse cx="32" cy="66" rx="6" ry="13" fill="#fff" opacity=".35" transform="rotate(25 32 66)"/><circle cx="38" cy="78" r="5" fill="#fff"/><circle cx="62" cy="78" r="5" fill="#fff"/><path d="M38 92q12 12 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="90" r="5" fill="#ff8fa3"/><circle cx="72" cy="90" r="5" fill="#ff8fa3"/></svg>
+  <h1>Available Donors &#10084;&#65039;</h1>
+  <form class="filters" method="get">
+    <select name="group" aria-label="Blood group"><option value="">All Blood Groups</option>{% for g in groups %}<option {% if g == group %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+    <input name="city" aria-label="City" placeholder="Search by city" value="{{ city }}">
+    <select name="status" aria-label="Status"><option value="yes">Available Only</option><option value="all" {% if status == 'all' %}selected{% endif %}>All Donors</option></select>
+    <button>Search</button>
+  </form>
+  {% if not donors %}<p id="msg">No donors found</p>{% endif %}
+  <div class="grid">
+  {% for d in donors %}
+    <div class="card">
+      <span class="group">{{ d.blood_group }}</span>
+      <h3>{{ d.name }}</h3>
+      <p>City: {{ d.city }}</p>
+      <p>Phone: {{ d.phone }}</p>
+      <span class="badge {% if not d.available %}no{% endif %}">{{ 'Available' if d.available else 'Not Available' }}</span>
+      <div class="actions">
+        <form method="post" action="{{ url_for('change_status', donor_id=d.id) }}"><button>Change Status</button></form>
+        <form method="post" action="{{ url_for('delete_donor', donor_id=d.id) }}"><label><input type="checkbox" required> Confirm</label> <button class="light">Delete</button></form>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% endblock %}
